@@ -1,260 +1,366 @@
 #include <iostream>
-#include <string.h>
 #include <vector>
-#include <functional> //Para reference_wrapper
+#include <functional> // Para reference_wrapper
+
 using namespace std;
-
-class Restaurante {
-private:
-	string nombre;
-	int aforo;  //Tiene sentido dejarlo, ya que no podrían entrar más clientes de los que se pueden.
-	Menu menu;
-	vector<Mesa> mesas; //Vector de composición
-	
-public:
-
-	Restaurante(string nom, int af, Menu menu) : nombre(nom), aforo(af), menu (menu) {}
-
-	string getNombre() const { return nombre; }
-
-	int getAforo() const {
-		return aforo;
-	}
-
-	/*bool hasAforo(){
-		if (aforo<)
-	}*/
-
-	Menu getMenu() const {
-		return menu;
-	}
-
-};
-
-class Menu {
-private:
-	vector<Plato> platos; //Vector de composcición de platos
-	vector<Bebida> bebidas; //Vector de composición de bebidas
-	double precio;
-
-public:
-	Menu(double precio =16.90) {}
-
-	double getPrecio() const {
-		return precio;
-	}
-
-	void afegirPlato(Plato plato) {  //Función para añadir un plato
-		platos.emplace_back(plato);
-	}
-
-	void afegirBebida(Bebida bebida) {  //Función para una bebida
-		bebidas.emplace_back(bebida);
-	}
-
-	/*void mostrarPlatos() {
-		for (const Plato& p : platos) {
-			cout << 
-		}
-	}
-
-	void mostrarBebidas() {
-		for (const Bebida b : bebidas) {
-			cout << "Bebida " << b.getNombre() << b.getCantidadDisnponible() << endl;
-		}
-	}*/
-
-	~Menu() {}
-};
-
-class Plato {   //Clase abstracta
-private:
-	string nombre;
-	int cantidadDisponible;
-
-public:
-	Plato(string nom, int numero) : nombre(nom), cantidadDisponible(numero) {}
-	string getNombre() const {
-		return nombre;
-	}
-	int getCantidad() const {
-		return cantidadDisponible;
-	}
-	bool isDisponible{};
-	bool reducirCantidad{};
-
-	virtual string getTipo() = 0;
-	virtual void mostrarInformacion() = 0;
-
-	virtual ~Plato() {}
-
-};
-
-class Entrante : public Plato {
-public:
-	Entrante(string nom, int numero) : Plato(nom, numero) {}
-	string getTipo() override {
-		return "Entrante";
-	}
-	void mostrarInformacion() override {
-		// cout
-	}
-};
-
-class Principal : public Plato {
-public:
-	Principal(string nom, int numero) : Plato(nom, numero) {}
-	string getTipo() override {
-		return "Principal";
-	}
-	void mostrarInformacion() override {
-		// cout
-	}
-};
-
-class Postre : public Plato {
-public:
-	Postre(string nom, int numero) : Plato(nom, numero) {}
-	string getTipo() override {
-		return "Postre";
-	}
-	void mostrarInformacion() override {
-		// cout
-	}
-};
-
-class Bebida {
-private:
-	string nombre;
-	int cantidadDisponible;
-
-public:
-	Bebida(string nombre, int numero) : nombre(nombre), cantidadDisponible(numero) {}
-	string getNombre() const {
-		return nombre;
-	}
-	int getCantidadDisnponible() const {
-		return cantidadDisponible;
-	}
-
-	//void mostrarInformacion() {
-	//	for (const Bebida b : bebidas) {
-	//		cout << "Bebida " << b.getNombre() << b.getCantidadDisnponible() << endl;
-	//	}
-	//}
-};
-
-class Mesa {
-private:
-	int numeroMesa;
-	int capacidad;
-	bool disponible;
-	vector<reference_wrapper<Comensal>> comensalActual;
-	Pedido pedido;
-
-public:
-
-	Mesa(int numero, int cap) : numeroMesa(numero), capacidad(cap), disponible(true) {}
-
-	/*int getNumeroMesa() const {
-		return numeromesa;
-	}*/
-
-	int getCapacidad() const {
-		return capacidad;
-	}
-
-	bool estaDisponible() const {
-		return disponible;
-	}
-
-	/*Pedido& getPedido() const {
-		return pedido;
-	}
-
-	bool asignarComensal()
-		bool cobrar()
-		void liberarMesa()*/
-};
 
 class Comensal {
 private:
-	string nombre;
-	int cantidadPersonas;
+    string nombre;
+    int cantidadPersonas;
 
 public:
-	Comensal(string nombre, int personas) : nombre(nombre), cantidadPersonas(personas) {}
+    Comensal(string nombre, int personas) : nombre(nombre), cantidadPersonas(personas) {}
 
-	string getNombre() const {
-		return nombre;
-	}
+    string getNombre() const {
+        return nombre;
+    }
 
-	int getCantidadPersonas() const {
-		return cantidadPersonas;
-	}
+    int getCantidadPersonas() const {
+        return cantidadPersonas;
+    }
+
+}; //IGUAL
+
+
+class Bebida {
+private:
+    string nombre;
+    int cantidadDisponible;
+
+public:
+    Bebida(string nombre, int numero) : nombre(nombre), cantidadDisponible(numero) {}
+
+    string getNombre() const {
+        return nombre;
+    }
+
+    int getCantidadDisnponible() const {
+        return cantidadDisponible;
+    }
+
+    void mostrarInformacion() const { // METODO PARA MOSTRAR INFO
+        cout << "Bebida\t\t" << nombre << "\t\t\t\t" << cantidadDisponible << endl;
+    }
+
+}; //
+
+
+class Plato { // Clase abstracta
+private:
+    string nombre;
+    int cantidadDisponible;
+
+public:
+    Plato(string nom, int numero) : nombre(nom), cantidadDisponible(numero) {}
+
+    string getNombre() const {
+        return nombre;
+    }
+
+    int getCantidad() const {
+        return cantidadDisponible;
+    }
+
+    // MÉTODO REDUCIR CANTIDAD
+
+    bool isDisponible() const { // SE CREA EL MÉTODO CON CONST PARA QUE NO VARIE EL DATO
+        return cantidadDisponible > 0; //MIRAR LA CANTIDAD DISPONIBLE
+    }
+
+    bool reducirCantidad(int cantidad = 1) { //SI QUEDAN CANTIDADES RETUIRN TRUE Y RESTA UNA CANTIDAD , SI NO ES EL CASO ES FALSE
+        if (cantidadDisponible >= cantidad) {
+            cantidadDisponible -= cantidad;
+            return true;
+        }
+
+        return false;
+    }
+
+    virtual string getTipo() const = 0;
+
+    virtual void mostrarInformacion() const = 0;
+
+    virtual ~Plato() {}
 };
+
+
+class Entrante : public Plato {
+public:
+    Entrante(string nom, int numero) : Plato(nom, numero) {}
+
+    string getTipo() const override {
+        return "Entrante";
+    }
+
+    void mostrarInformacion() const override {
+        cout << getTipo() << "\t" << getNombre() << "\t\t" << getCantidad() << endl;
+    }
+};
+
+
+class Principal : public Plato {
+public:
+    Principal(string nom, int numero) : Plato(nom, numero) {}
+
+    string getTipo() const override {
+        return "Principal";
+    }
+
+    void mostrarInformacion() const override {
+        cout << getTipo() << "\t" << getNombre() << "\t\t" << getCantidad() << endl;
+    }
+};
+
+
+class Postre : public Plato {
+public:
+    Postre(string nom, int numero) : Plato(nom, numero) {}
+
+    string getTipo() const override {
+        return "Postre";
+    }
+
+    void mostrarInformacion() const override {
+        cout << getTipo() << "\t\t" << getNombre() << "\t\t\t" << getCantidad() << endl;
+    }
+};
+
 
 class Pedido {
 private:
-	vector<reference_wrapper<Plato>> platos;
-	vector<reference_wrapper<Plato>> platos;
-	int cantidadMenus;
+    vector<reference_wrapper<Plato>> platos;
+    vector<reference_wrapper<Bebida>> bebidas; // CORREGIDO A BEBIDAS
+    int cantidadMenus;
 
 public:
+    Pedido() : cantidadMenus(0) {}
 
-	Pedido() : cantidadMenus(0) {}
+    void setCantidadMenus(int cantidad) {
+        cantidadMenus = cantidad;
+    }
 
-	void setCantidadMenus(int cantidad) {
-		cantidadMenus = cantidad;
-	}
+    int getCantidadMenus() const {
+        return cantidadMenus;
+    }
 
-	int getCantidadMenus() const {
-		return cantidadMenus;
-	}
+    /*bool agregarPlato()*/
 
-	/*bool agraegarPlato()*/
-		////bool eliminarPlato()
-		//bool agregarBebida()
-		//bool eliminarBebida()
+    //bool eliminarPlato()
 
+    //bool agregarBebida()
 
-		//void mostrarPedido()
-		//double calcularTotal()
-		//void eliminarPedido()
+    //bool eliminarBebida()
 
+    //void mostrarPedido()
+
+    //double calcularTotal()
+
+    //void eliminarPedido()
 };
 
+
+class Mesa {
+private:
+    int numeroMesa;
+    int capacidad;
+    bool disponible;
+    vector<reference_wrapper<Comensal>> comensalActual;
+    Pedido pedido;
+
+public:
+    Mesa(int numero, int cap) : numeroMesa(numero), capacidad(cap), disponible(true) {}
+
+    int getNumeroMesa() const {
+        return numeroMesa;
+    }
+
+    int getCapacidad() const {
+        return capacidad;
+    }
+
+    bool estaDisponible() const {
+        return disponible;
+    }
+
+    Pedido& getPedido() {
+        return pedido;
+    }
+
+
+    void asignarComensal(int numeroP) {
+        if (numeroP <= capacidad) {
+            disponible = false;
+        }
+    }
+
+    bool cobrar() {}
+
+    void liberarMesa() {
+        if (cobrar()) {
+            disponible = true;
+        }
+    }
+};
+
+
+class Menu {
+private:
+    vector<reference_wrapper<Plato>> platos; //CAMBIO A REFERENCE WRAPPED PARA QUE FUNCIONE EL POLIMORFISMO SIN PUNTEROS
+    vector<Bebida> bebidas;
+    double precio;
+
+public:
+    Menu(double p = 16.99) : precio(p) {} //sE ASIGNA DIRECTAMENTE EL PRECIO
+
+    double getPrecio() const {
+        return precio;
+    }
+
+    void afegirPlato(Plato& plato) { // Función para añadir un plato || & PARA RECIBIR EL OBJETO DESDE EL MAIN DIRECTAMENTE
+        platos.push_back(plato); // PUSH_BACK PARA GUARDAR LA REFERENCIA DENTRO DEL VALOR
+    }
+
+    void afegirBebida(Bebida bebida) { // Función para añadir una bebida
+        bebidas.emplace_back(bebida);
+    }
+
+    //IMPLEMENTACION DE LOS METODOS PARA MOSTRAR EL MENU
+
+    void mostrarPlatos() const {
+        cout << "Menu " << " Precio: " << precio << " euros" << endl;
+
+        cout << "Tipo\t\t" << "Plato\t\t\t\t\t" << "Disponibilidad" << endl;
+        for (const Plato& p : platos) {
+            p.mostrarInformacion();
+        }
+    }
+
+    void mostrarBebidas() const {
+        for (const Bebida& b : bebidas) {
+            b.mostrarInformacion();
+        }
+    }
+
+    ~Menu() {}
+};
+
+
+class Restaurante {
+private:
+    string nombre;
+    int aforo;
+    Menu menu;
+    vector<Mesa> mesas;
+
+public:
+    Restaurante(string nom, int af, Menu menu) : nombre(nom), aforo(af), menu(menu) {}
+
+    string getNombre() const {
+        return nombre;
+    }
+
+    int getAforo() const {
+        return aforo;
+    }
+
+    /*bool hasAforo() {
+        if (aforo<)
+    }*/
+
+    void afegirMesa(Mesa& mesa) {
+        mesas.push_back(mesa); // PUSH_BACK PARA GUARDAR LA REFERENCIA DENTRO DEL VALOR
+    }
+
+    bool estaDisponible() {
+        for (const Mesa& m : mesas) {
+            if (m.estaDisponible()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    Menu getMenu() const {
+        return menu;
+    }
+};
 
 
 int main() {
 
-	//Inicialización de platos
+    // Inicialización de platos
 
-	Entrante e1("Sopa de miso con tofu y algas", 15);
-	Entrante e2("Gyozas de pollo y verduras", 20);
-	Entrante e3("Ensalada de wakame con sesamo", 15);
+    Entrante e1("Sopa de miso con tofu y algas", 15);
+    Entrante e2("Gyozas de pollo y verduras", 20);
+    Entrante e3("Ensalada de wakame con sesamo", 15);
 
-	Principal p1("Ramen de cerdo con huevo marinado", 20);
-	Principal p2("Pollo teriyaki acompañado de arroz blanco", 15);
-	Principal p3("Salmon a la plancha con verduras y salsa de soja", 15);
+    Principal p1("Ramen de cerdo con huevo marinado", 20);
+    Principal p2("Pollo teriyaki con arroz blanco", 15);
+    Principal p3("Salmon a la plancha con verduras", 15);
 
-	Postre d1("Mochis de te matcha", 15);
-	Postre d2("Dorayaki relleno de chocolate", 15);
-	Postre d3("Tarta de queso japonesa", 15);
+    Postre d1("Mochis de te matcha", 15);
+    Postre d2("Dorayaki relleno de chocolate", 15);
+    Postre d3("Tarta de queso japonesa", 15);
 
-	//Inicialización de bebidas
+    // Inicialización de bebidas
 
-	Bebida b1("Agua", 30);
-	Bebida b2("Te verde", 30);
+    Bebida b1("Agua", 30);
+    Bebida b2("Te verde", 30);
 
-	// Creación y asignación del menú
+    // Creación y asignación del menú
 
-	Menu menu;
-	menu.afegirPlato(e1); menu.afegirPlato(e2); menu.afegirPlato(e3);
-	menu.afegirPlato(p1); menu.afegirPlato(p2); menu.afegirPlato(p3);
-	menu.afegirPlato(d1); menu.afegirPlato(d2); menu.afegirPlato(d3);
-	menu.afegirBebida(b1); menu.afegirBebida(b2);
+    Menu menu;
 
-	Restaurante r1("UDON", 50, menu); //Creación del restaurante
+    menu.afegirPlato(e1);
+    menu.afegirPlato(e2);
+    menu.afegirPlato(e3);
 
+    menu.afegirPlato(p1);
+    menu.afegirPlato(p2);
+    menu.afegirPlato(p3);
+
+    menu.afegirPlato(d1);
+    menu.afegirPlato(d2);
+    menu.afegirPlato(d3);
+
+    menu.afegirBebida(b1);
+    menu.afegirBebida(b2);
+
+    // Creación del restaurante
+
+    Restaurante restaurante("X", 50, menu);
+
+    // Creación mesas
+
+    Mesa m1(1, 5);
+    Mesa m2(2, 5);
+    Mesa m3(3, 5);
+    Mesa m4(4, 5);
+    Mesa m5(5, 5);
+
+    restaurante.afegirMesa(m1);
+    restaurante.afegirMesa(m2);
+    restaurante.afegirMesa(m3);
+    restaurante.afegirMesa(m4);
+    restaurante.afegirMesa(m5);
+
+    // Pruebas por consola
+
+    cout << "BIENVENIDO A " << restaurante.getNombre() << endl;
+    cout << "Cuantas personas serán?" << endl;
+    int comensales;
+    cin >> comensales;
+    // Sigue asignar mesa
+    // 1. Debe estar disponible
+    // 2. Cumplir con la cantidad de personas que se pueden sentar
+    bool x = restaurante.estaDisponible();
+    if (x) {
+        cout << "Mesa asignada" << endl;
+    }
+
+    restaurante.getMenu().mostrarPlatos();
+    restaurante.getMenu().mostrarBebidas();
+
+    return 0;
 }
