@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+
+# Directorios de compilación
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Archivos compilados
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.tlog
+*.pch
+*.log

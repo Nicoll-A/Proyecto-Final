@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Primer_esquelet/Primer_esquelet.vcxproj" Id="6cc52175-d484-4a7f-9b81-0015d158c86c" />
+</Solution>
