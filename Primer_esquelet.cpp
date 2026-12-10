@@ -10,7 +10,7 @@ private:
     int cantidadPersonas;
 
 public:
-    Comensal(string nombre, int personas) : nombre(nombre), cantidadPersonas(personas) {}
+    Comensal(string nombre, int n) : nombre(nombre), cantidadPersonas(n) {}
 
     string getNombre() const {
         return nombre;
@@ -131,17 +131,18 @@ class Pedido {
 private:
     vector<reference_wrapper<Plato>> platos;
     vector<reference_wrapper<Bebida>> bebidas; // CORREGIDO A BEBIDAS
-    int cantidadMenus;
+    Comensal comensal;
+    //int cantidadMenus;
 
 public:
-    Pedido() : cantidadMenus(0) {}
+    Pedido() : () {}
 
     void setCantidadMenus(int cantidad) {
-        cantidadMenus = cantidad;
+        comensal = cantidad;
     }
 
     int getCantidadMenus() const {
-        return cantidadMenus;
+        return comensal;
     }
 
     /*bool agregarPlato()*/
@@ -165,11 +166,11 @@ private:
     int numeroMesa;
     int capacidad;
     bool disponible;
-    vector<reference_wrapper<Comensal>> comensalActual;
+    vector<reference_wrapper<Comensal>> comensal;
     Pedido pedido;
 
 public:
-    Mesa(int numero, int cap) : numeroMesa(numero), capacidad(cap), disponible(true) {}
+    Mesa(int numero, int cap, bool estado) : numeroMesa(numero), capacidad(cap), disponible(estado) {}
 
     int getNumeroMesa() const {
         return numeroMesa;
@@ -187,11 +188,8 @@ public:
         return pedido;
     }
 
-
-    void asignarComensal(int numeroP) {
-        if (numeroP <= capacidad) {
-            disponible = false;
-        }
+    void asignarComensal(Comensal c1) {
+        cout << c1.getNombre() << "Se te ha asignado una mesa" << endl;
     }
 
     bool cobrar() {}
@@ -211,7 +209,7 @@ private:
     double precio;
 
 public:
-    Menu(double p = 16.99) : precio(p) {} //sE ASIGNA DIRECTAMENTE EL PRECIO
+    Menu(double p = 16.90) : precio(p) {} //SE ASIGNA DIRECTAMENTE EL PRECIO
 
     double getPrecio() const {
         return precio;
@@ -260,25 +258,26 @@ public:
         return nombre;
     }
 
-    int getAforo() const {
-        return aforo;
-    }
-
-    /*bool hasAforo() {
-        if (aforo<)
-    }*/
-
     void afegirMesa(Mesa& mesa) {
         mesas.push_back(mesa); // PUSH_BACK PARA GUARDAR LA REFERENCIA DENTRO DEL VALOR
     }
 
-    bool estaDisponible() {
-        for (const Mesa& m : mesas) {
+    void asignarMesa(Comensal c1) {
+        for (Mesa& m : mesas) {
             if (m.estaDisponible()) {
-                return true;
+                if (c1.getCantidadPersonas() > m.getCapacidad()) {
+                    cout << "No hay mesas. Espera en la cola" << endl;
+                    cout << c1.getCantidadPersonas() << endl;
+                    cout << m.getCapacidad() << endl;
+                }
+                else {
+                    m.asignarComensal(c1);
+                    cout << "Mesa asignada: " << m.getNumeroMesa() << endl;
+                    break;
+                }
+
             }
         }
-        return false;
     }
 
     Menu getMenu() const {
@@ -333,11 +332,11 @@ int main() {
 
     // Creación mesas
 
-    Mesa m1(1, 5);
-    Mesa m2(2, 5);
-    Mesa m3(3, 5);
-    Mesa m4(4, 5);
-    Mesa m5(5, 5);
+    Mesa m1(1, 5, false);
+    Mesa m2(2, 5, true);
+    Mesa m3(3, 5, false);
+    Mesa m4(4, 5, false);
+    Mesa m5(5, 8, true);
 
     restaurante.afegirMesa(m1);
     restaurante.afegirMesa(m2);
@@ -348,16 +347,15 @@ int main() {
     // Pruebas por consola
 
     cout << "BIENVENIDO A " << restaurante.getNombre() << endl;
-    cout << "Cuantas personas serán?" << endl;
-    int comensales;
-    cin >> comensales;
+    cout << "Cuantas personas seran?" << endl;
+    int numero;
+    cin >> numero;
+    Comensal c1("Clara", numero);
     // Sigue asignar mesa
     // 1. Debe estar disponible
     // 2. Cumplir con la cantidad de personas que se pueden sentar
-    bool x = restaurante.estaDisponible();
-    if (x) {
-        cout << "Mesa asignada" << endl;
-    }
+    restaurante.asignarMesa(c1);
+
 
     restaurante.getMenu().mostrarPlatos();
     restaurante.getMenu().mostrarBebidas();
