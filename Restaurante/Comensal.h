@@ -1,6 +1,5 @@
 #pragma once
 #include <iostream>
-
 using namespace std;
 
 class Comensal {
@@ -14,6 +13,4 @@ public:
 	string getNombre() const;
 
 	int getCantidadPersonas() const;
-
-}; //IGUAL
-
+};

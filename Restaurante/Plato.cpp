@@ -2,7 +2,6 @@
 
 Plato::Plato(string nom, int numero) : nombre(nom), cantidadDisponible(numero){}
 
-
 string Plato::getNombre() const {
 	return nombre;
 }
@@ -15,12 +14,6 @@ bool Plato::isDisponible() const {
 	return cantidadDisponible > 0;
 }
 
-bool Plato::reducirCantidad(int cantidad) {
-	if (cantidadDisponible >= cantidad) { 
-		cantidadDisponible -= cantidad; 
-		return true;
-	}
-	return false;
+void Plato::reducirCantidad() {
+	cantidadDisponible--;
 }
-
-Plato::~Plato() {}

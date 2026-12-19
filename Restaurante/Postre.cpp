@@ -8,3 +8,4 @@ string Postre::getTipo() const {
 
 void Postre::mostrarInformacion() const {
 	cout << getTipo() << "\t\t" << getNombre() << "\t\t\t" << getCantidad() << endl;
+}

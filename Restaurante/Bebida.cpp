@@ -14,15 +14,10 @@ bool Bebida::isDisponible() const {
 	return cantidadDisponible > 0; //Solo se devuelve si esta disponible
 }
 
-bool Bebida::reducirCantidad(int cantidad) {
-	if (cantidadDisponible >= cantidad) { //Comprobante de si quedan bebidas
-		cantidadDisponible -= cantidad; //Se le resta una cantidad a cantidades disponibles
-		return true;
-	}
-	return false;
+void Bebida::reducirCantidad() {
+	cantidadDisponible--;
 }
 
 void Bebida::mostrarInformacion() const { // METODO PARA MOSTRAR INFO
 	cout << "Bebida\t\t" << nombre << "\t\t\t\t" << cantidadDisponible << endl;
 }
-

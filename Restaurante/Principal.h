@@ -1,12 +1,8 @@
 #pragma once
 #include <iostream>
-#include <vector>
-#include <functional> // Para reference_wrapper
 #include "Plato.h"
 
-using namespace std;
-
-class Principal : public Plato {
+class Principal : public Plato { // Herencia de Plato
 public:
 	Principal(string nom, int numero);
 
@@ -14,4 +10,3 @@ public:
 
 	void mostrarInformacion() const override;
 };
-

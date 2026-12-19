@@ -2,9 +2,7 @@
 #include <iostream>
 #include "Plato.h"
 
-using namespace std;
-
-class Entrante : public Plato {
+class Entrante : public Plato { // Herencia de Plato
 public:
 	Entrante(string nom, int numero);
 
@@ -12,4 +10,3 @@ public:
 
 	void mostrarInformacion() const override;
 };
-
