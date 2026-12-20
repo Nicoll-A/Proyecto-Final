@@ -35,7 +35,7 @@ void Menu::afegirBebida(Bebida bebida) {
 //Implementación de los métodos para mostrar el menú
 
 void Menu::mostrarPlatos() const {
-	cout << "-------------------------------- Menu --------------------------------" << endl;
+	cout << endl << "-------------------------------- Menu --------------------------------" << endl;
 	cout << "Precio: " << precio << " euros" << endl;
 	cout << "Tipo\t\t" << "Plato\t\t\t\t\t" << "Disponibilidad" << endl;
 	// Bucle for para recorrer el vector de platos y llamar al método mostrarInformacion

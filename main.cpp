@@ -107,7 +107,7 @@ int main() {
 
 			// Bucle para tomar el pedido por cada persona
 			for (int i = 0; i < numeroPersonas; i++) {
-				cout << "----- Menu " << i + 1 << " -----" << endl;
+				cout << endl << "----- Menu " << i + 1 << " -----" << endl;
 
 				cout << "Entrante (1-3): ";
 				cin >> opcion;
@@ -135,13 +135,13 @@ int main() {
 
 			// Cambiar la bebida de un comensal
 			int cambiar;
-			cout << "Desea cambiar alguna bebida? (1 = si, 0 = no):" << endl;;
+			cout << endl << "Desea cambiar alguna bebida? (1 = si, 0 = no):" << endl;;
 			cin >> cambiar;
 			if (cambiar == 1) {
 				int numeroComensal;
-				cout << "De que comensal (1-" << numeroPersonas << ")?" << endl;
+				cout << endl << "De que comensal (1-" << numeroPersonas << ")?" << endl;
 				cin >> numeroComensal;
-				cout << "Nueva bebida (1-2):" << endl;
+				cout << endl << "Nueva bebida (1-2):" << endl;
 				cin >> opcion;
 				// Se comprueba que exite el comensal y la bebida antes de cambiarla
 				if (numeroComensal >= 1 && numeroComensal <= numeroPersonas && opcion >= 1 && opcion <= 2) {
@@ -153,7 +153,7 @@ int main() {
 				}
 			}
 
-			cout << "Desea pagar con efectivo o tarjeta?" << endl;
+			cout << endl << "Desea pagar con efectivo o tarjeta?" << endl;
 			int metodoPago;
 			cout << "1. Efectivo" << endl;
 			cout << "2. Tarjeta" << endl;
@@ -161,6 +161,10 @@ int main() {
 			double total = pedido.calcularTotal(restaurante.getMenu().getPrecio(), comensal);
 			mesa.cobrar(metodoPago, total);
 		}
+
+		// Para comprobar que se elimino el plato que no queda en stock del menú
+		// restaurante.getMenu().mostrarPlatos();
+		// restaurante.getMenu().mostrarBebidas();
 
 	return 0;
 }

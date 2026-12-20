@@ -43,7 +43,7 @@ void Pedido::cambiarBebida(int numeroComensal, Bebida& nueva) {
 }
 
 void Pedido::mostrarPedido(const Comensal& comensal) const {
-	cout << "Resumen del Pedido para (" << comensal.getCantidadPersonas() << " menus)" << endl;
+	cout << endl << "Resumen del Pedido para (" << comensal.getCantidadPersonas() << " menus)" << endl;
 
 	for (const Plato& p : platos) {
 		p.mostrarInformacion();

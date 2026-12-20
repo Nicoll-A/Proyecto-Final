@@ -15,7 +15,7 @@ bool Mesa::estaDisponible() const {
 }
 
 void Mesa::asignarComensal(Comensal comensal) {
-	cout << comensal.getNombre() << " se les ha asignado una mesa" << endl;
+	cout << endl << comensal.getNombre() << " se les ha asignado una mesa" << endl;
 }
 
 void Mesa::cobrar(int metodoPago, double total) {
