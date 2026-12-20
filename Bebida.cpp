@@ -22,6 +22,6 @@ void Bebida::aumentarCantidad() {
 	cantidadDisponible++;
 }
 
-void Bebida::mostrarInformacion() const { // METODO PARA MOSTRAR INFO
+void Bebida::mostrarInformacion() const { // Método para mostrar información
 	cout << "Bebida\t\t" << nombre << "\t\t\t\t" << cantidadDisponible << endl;
 }
