@@ -8,11 +8,11 @@ using namespace std;
 class Restaurante {
 private:
 	string nombre;
-	Menu menu;
+	Menu& menu;
 	vector<Mesa> mesas; //Composición: Un restaurante TIENE unas mesas
 
 public:
-	Restaurante(string nom, Menu menu);
+	Restaurante(string nom, Menu& menu);
 
 	string getNombre() const;
 
@@ -20,5 +20,5 @@ public:
 
 	Mesa& asignarMesa(Comensal comensal);
 
-	Menu getMenu() const;
+	Menu& getMenu() const;
 };

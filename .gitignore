@@ -3,6 +3,7 @@
 *.vcxproj.user
 *.suo
 *.user
+.vscode/*
 
 # Directorios de compilación
 [Dd]ebug/
@@ -21,3 +22,6 @@ x86/
 
 # macOS
 .DS_Store
+
+# Salida de compilacion de VS Code
+build/
