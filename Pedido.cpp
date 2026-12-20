@@ -58,5 +58,5 @@ double Pedido::calcularTotal(double precioMenu, const Comensal& comensal) const 
 }
 
 Pedido::~Pedido() {
-	cout << "[-Pedido] Pedido destruido" << endl;
+	cout << endl << "[-Pedido] Pedido destruido" << endl;
 }

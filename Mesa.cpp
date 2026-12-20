@@ -20,11 +20,11 @@ void Mesa::asignarComensal(Comensal comensal) {
 
 void Mesa::cobrar(int metodoPago, double total) {
 	if (metodoPago == 1) {
-		cout << "Recibiendo pago en efectivo por importe de " << total << " euros" << endl;
+		cout << endl << "Recibiendo pago en efectivo por importe de " << total << " euros" << endl;
 		cout << "Pago realizado con exito" << endl;
 	}
 	else {
-		cout << "Autorizando el cargo, por el importe de " << total << " euros" << endl;
+		cout << endl << "Autorizando el cargo, por el importe de " << total << " euros" << endl;
 		cout << "Pago realizado con exito" << endl;
 	}
 	disponible = true;
