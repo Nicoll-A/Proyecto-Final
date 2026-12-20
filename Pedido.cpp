@@ -28,17 +28,17 @@ bool Pedido::agregarBebida(Bebida& b) {
 	}
 }
 
-void Pedido::cambiarBebida(int numeroMenu, Bebida& nueva) {
+void Pedido::cambiarBebida(int numeroComensal, Bebida& nueva) {
 	// Comprobar que queda stock de la bebida nueva
 	if (!nueva.isDisponible()) {
 		cout << "No queda stock de " << nueva.getNombre() << endl;
 		return;
 	}
 
-	Bebida& antigua = bebidas[numeroMenu - 1];        // Bebida que había en ese menú
+	Bebida& antigua = bebidas[numeroComensal - 1];        // Bebida que había pedido el comensal incialmente
 	antigua.aumentarCantidad();                        // La bebida antigua vuelve al stock
 	nueva.reducirCantidad();                           // Se gasta una unidad de la nueva
-	bebidas[numeroMenu - 1] = nueva;                   // Se sustituye en el pedido
+	bebidas[numeroComensal - 1] = nueva;                   // Se sustituye en el pedido
 	cout << "Bebida cambiada con exito" << endl;
 }
 

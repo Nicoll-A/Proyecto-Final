@@ -34,13 +34,13 @@ int main() {
 		Entrante e2("2. Gyozas de pollo y verduras", 15);
 		Entrante e3("3. Ensalada de wakame con sesamo", 15);
 
-		Principal p1("1. Ramen de cerdo con huevo marinado", 15);
+		Principal p1("1. Ramen de cerdo con huevo marinado", 3);
 		Principal p2("2. Pollo teriyaki con arroz blanco", 15);
 		Principal p3("3. Salmon a la plancha con verduras", 15);
 
 		Postre d1("1. Mochis de te matcha", 15);
 		Postre d2("2. Dorayaki relleno de chocolate", 15);
-		Postre d3("3. Tarta de queso japonesa", 15);
+		Postre d3("3. Tarta de queso japonesa", 4);
 
 		// Inicialización de bebidas
 
@@ -133,19 +133,19 @@ int main() {
 
 			pedido.mostrarPedido(comensal);
 
-			// Modificación del pedido: cambiar la bebida de un menú
+			// Cambiar la bebida de un comensal
 			int cambiar;
 			cout << "Desea cambiar alguna bebida? (1 = si, 0 = no):" << endl;;
 			cin >> cambiar;
 			if (cambiar == 1) {
-				int numeroMenu;
-				cout << "De que menu (1-" << numeroPersonas << ")?" << endl;
-				cin >> numeroMenu;
+				int numeroComensal;
+				cout << "De que comensal (1-" << numeroPersonas << ")?" << endl;
+				cin >> numeroComensal;
 				cout << "Nueva bebida (1-2):" << endl;
 				cin >> opcion;
-				// Se comprueba que el menú y la bebida existen antes de cambiarla
-				if (numeroMenu >= 1 && numeroMenu <= numeroPersonas && opcion >= 1 && opcion <= 2) {
-					pedido.cambiarBebida(numeroMenu, bebidas[opcion - 1]);
+				// Se comprueba que exite el comensal y la bebida antes de cambiarla
+				if (numeroComensal >= 1 && numeroComensal <= numeroPersonas && opcion >= 1 && opcion <= 2) {
+					pedido.cambiarBebida(numeroComensal, bebidas[opcion - 1]);
 					pedido.mostrarPedido(comensal);
 				}
 				else {
